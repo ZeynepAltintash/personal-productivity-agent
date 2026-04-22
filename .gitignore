@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+backend/.venv/
+frontend/.venv/
+
+# Node
+node_modules/
+frontend/node_modules/
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+frontend/.env
+
+# Database and runtime artifacts
+*.db
+data/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
