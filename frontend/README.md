@@ -2,6 +2,15 @@
 
 React + Vite frontend for Personal Productivity Agent.
 
+## Implemented UI Scope
+
+- Design system foundation via CSS tokens (colors, spacing, radius, shadows)
+- Reusable UI patterns (cards, tabs, badges, buttons)
+- Mock-data-driven screens:
+  - Dashboard
+  - Tasks
+  - Focus
+
 ## Setup
 
 ```powershell
