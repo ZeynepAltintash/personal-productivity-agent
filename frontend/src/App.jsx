@@ -1,30 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
+import Badge from "./components/ui/Badge";
+import Button from "./components/ui/Button";
+import Card from "./components/ui/Card";
+import StatCard from "./components/ui/StatCard";
+import Tabs from "./components/ui/Tabs";
+import { focusSessionsMock, tasksMock } from "./mockData";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
-const tasksMock = [
-  { id: 1, title: "Daily planning", priority: "High", due: "Today, 21:00", completed: false },
-  { id: 2, title: "AI notes refinement", priority: "Medium", due: "Tomorrow, 10:00", completed: false },
-  { id: 3, title: "Workout", priority: "Low", due: "Today, 22:30", completed: true },
-];
-
-const focusSessionsMock = [
-  { id: 1, label: "Deep Work", duration: 50, status: "running" },
-  { id: 2, label: "Break", duration: 10, status: "upcoming" },
-];
-
-function StatCard({ label, value, helper }) {
-  return (
-    <article className="card stat-card">
-      <p className="muted">{label}</p>
-      <h2>{value}</h2>
-      <p className="helper">{helper}</p>
-    </article>
-  );
-}
-
 function PriorityBadge({ priority }) {
-  return <span className={`badge badge-${priority.toLowerCase()}`}>{priority}</span>;
+  return <Badge tone={priority.toLowerCase()}>{priority}</Badge>;
 }
 
 export default function App() {
@@ -63,49 +48,39 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="tabs">
-        <button className={activeView === "dashboard" ? "tab active" : "tab"} onClick={() => setActiveView("dashboard")}>
-          Dashboard
-        </button>
-        <button className={activeView === "tasks" ? "tab active" : "tab"} onClick={() => setActiveView("tasks")}>
-          Tasks
-        </button>
-        <button className={activeView === "focus" ? "tab active" : "tab"} onClick={() => setActiveView("focus")}>
-          Focus
-        </button>
-      </nav>
+      <Tabs activeView={activeView} onChange={setActiveView} />
 
       {activeView === "dashboard" && (
         <section className="grid">
           <StatCard label="Today's Tasks" value={tasks.length} helper="Mock data for UI flow" />
           <StatCard label="Completed" value={completedCount} helper={`${completionRate}% completion rate`} />
           <StatCard label="Focus Sessions" value={focusSessionsMock.length} helper="One active session now" />
-          <article className="card">
+          <Card>
             <h3>Design System Notes</h3>
             <ul>
               <li>Tokenized color palette for semantic usage.</li>
               <li>Consistent radius, spacing and shadow scale.</li>
               <li>Reusable cards, tabs, badges and buttons.</li>
             </ul>
-          </article>
+          </Card>
         </section>
       )}
 
       {activeView === "tasks" && (
         <section className="stack">
           {tasks.map((task) => (
-            <article className="card task-row" key={task.id}>
+            <Card className="task-row" key={task.id}>
               <div>
                 <h3>{task.title}</h3>
                 <p className="helper">Due: {task.due}</p>
               </div>
               <div className="task-actions">
                 <PriorityBadge priority={task.priority} />
-                <button className="button" onClick={() => toggleTask(task.id)}>
+                <Button onClick={() => toggleTask(task.id)}>
                   {task.completed ? "Mark Incomplete" : "Mark Complete"}
-                </button>
+                </Button>
               </div>
-            </article>
+            </Card>
           ))}
         </section>
       )}
@@ -113,13 +88,13 @@ export default function App() {
       {activeView === "focus" && (
         <section className="stack">
           {focusSessionsMock.map((session) => (
-            <article className="card task-row" key={session.id}>
+            <Card className="task-row" key={session.id}>
               <div>
                 <h3>{session.label}</h3>
                 <p className="helper">{session.duration} min session</p>
               </div>
-              <span className={session.status === "running" ? "badge badge-high" : "badge badge-low"}>{session.status}</span>
-            </article>
+              <Badge tone={session.status === "running" ? "high" : "low"}>{session.status}</Badge>
+            </Card>
           ))}
         </section>
       )}
